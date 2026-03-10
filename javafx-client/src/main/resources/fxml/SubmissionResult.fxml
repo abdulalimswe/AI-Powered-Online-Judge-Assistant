@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.aipoj.client.controller.SubmissionResultController"
+      spacing="0"
+      style="-fx-background-color: #1E1E2E;">
+
+    <!-- LEFT: Verdict panel -->
+    <VBox prefWidth="400" spacing="16" style="-fx-background-color: #181825; -fx-padding: 24;">
+        <Label text="Submission Result"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #CDD6F4;"/>
+
+        <Label fx:id="verdictLabel" text="PENDING"
+               style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="12" vgap="8">
+            <Label text="Runtime:"  GridPane.columnIndex="0" style="-fx-text-fill: #BAC2DE;"/>
+            <Label fx:id="runtimeLabel" text="—" GridPane.columnIndex="1" style="-fx-text-fill: #CDD6F4;"/>
+            <Label text="Memory:"   GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-text-fill: #BAC2DE;"/>
+            <Label fx:id="memoryLabel"  text="—" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-text-fill: #CDD6F4;"/>
+            <Label text="Test Cases:" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-text-fill: #BAC2DE;"/>
+            <Label fx:id="testCasesLabel" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-text-fill: #CDD6F4;"/>
+        </GridPane>
+
+        <Label fx:id="errorLabel" wrapText="true" styleClass="error-label"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <HBox spacing="12">
+            <Button fx:id="backButton"     text="← Problem List" styleClass="secondary-button"/>
+            <Button fx:id="tryAgainButton" text="Try Again"       styleClass="primary-button"/>
+        </HBox>
+    </VBox>
+
+    <!-- RIGHT: AI Feedback Panel -->
+    <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true"
+                style="-fx-background-color: #1E1E2E; -fx-border-color: transparent;">
+        <VBox fx:id="aiPanel" spacing="14" style="-fx-padding: 24;">
+            <Label text="🤖 AI Analysis"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #89DCEB;"/>
+            <Label fx:id="aiStatusLabel" text="Analysing…" style="-fx-text-fill: #BAC2DE;"/>
+
+            <Separator/>
+
+            <Label text="Code Quality" style="-fx-font-weight: bold; -fx-text-fill: #CDD6F4;"/>
+            <Label fx:id="bugRiskLabel"   text="Bug Risk: —"         style="-fx-text-fill: #CDD6F4;"/>
+            <Label fx:id="qualityLabel"   text="Code Quality: —"     style="-fx-text-fill: #CDD6F4;"/>
+            <Label fx:id="complexityLabel" text="Cyclomatic: —"      style="-fx-text-fill: #CDD6F4;"/>
+
+            <Separator/>
+
+            <Label text="Plagiarism" style="-fx-font-weight: bold; -fx-text-fill: #CDD6F4;"/>
+            <Label fx:id="plagiarismLabel" text="Plagiarism Score: —" style="-fx-text-fill: #CDD6F4;"/>
+
+            <Separator/>
+
+            <Label text="Difficulty Prediction" style="-fx-font-weight: bold; -fx-text-fill: #CDD6F4;"/>
+            <Label fx:id="difficultyLabel" text="Predicted: —"        style="-fx-text-fill: #CDD6F4;"/>
+
+            <Separator/>
+            <VBox fx:id="hintsBox" spacing="6"/>
+        </VBox>
+    </ScrollPane>
+</HBox>
+

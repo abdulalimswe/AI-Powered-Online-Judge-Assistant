@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.aipoj.client.controller.CodeEditorController"
+      spacing="0"
+      style="-fx-background-color: #1E1E2E;">
+
+    <!-- LEFT: Problem detail panel -->
+    <VBox prefWidth="380" spacing="12" style="-fx-background-color: #181825; -fx-padding: 16;">
+        <Label fx:id="problemTitleLabel" text="Problem Title"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #CDD6F4;" wrapText="true"/>
+
+        <HBox spacing="20">
+            <Label fx:id="difficultyLabel"  style="-fx-text-fill: #A6E3A1;"/>
+            <Label fx:id="timeLimitLabel"   style="-fx-text-fill: #BAC2DE;"/>
+            <Label fx:id="memoryLimitLabel" style="-fx-text-fill: #BAC2DE;"/>
+        </HBox>
+
+        <Label text="Description" style="-fx-font-weight: bold; -fx-text-fill: #89B4FA;"/>
+        <TextArea fx:id="descriptionArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                  styleClass="read-only-area"/>
+
+        <Label text="Sample Input" style="-fx-font-weight: bold; -fx-text-fill: #89B4FA;"/>
+        <TextArea fx:id="sampleInputArea" editable="false" prefRowCount="3" styleClass="read-only-area"/>
+
+        <Label text="Sample Output" style="-fx-font-weight: bold; -fx-text-fill: #89B4FA;"/>
+        <TextArea fx:id="sampleOutputArea" editable="false" prefRowCount="3" styleClass="read-only-area"/>
+    </VBox>
+
+    <!-- RIGHT: Code editor panel -->
+    <VBox HBox.hgrow="ALWAYS" spacing="12" style="-fx-background-color: #1E1E2E; -fx-padding: 16;">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Language:" style="-fx-text-fill: #CDD6F4;"/>
+            <ComboBox fx:id="languageSelector" styleClass="combo-field"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="spinner" prefWidth="24" prefHeight="24"/>
+        </HBox>
+
+        <TextArea fx:id="codeEditor" promptText="Write your solution here…"
+                  VBox.vgrow="ALWAYS" style="-fx-font-family: 'JetBrains Mono', 'Monospaced'; -fx-font-size: 13px;"
+                  styleClass="code-area"/>
+
+        <HBox spacing="12">
+            <Button fx:id="backButton"   text="← Back"  styleClass="secondary-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="submitButton" text="Submit ▶" styleClass="primary-button"/>
+        </HBox>
+    </VBox>
+</HBox>
+

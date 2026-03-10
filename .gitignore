@@ -1,0 +1,64 @@
+# ─── Java / Maven ─────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ─── Spring Boot ──────────────────────────────────────────
+*.log
+application-local.yml
+application-docker.yml
+
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.env
+.venv
+venv/
+env/
+
+# ─── ML Models (large binary files) ──────────────────────
+ml-service/models/*.pkl
+ml-service/models/*.joblib
+ml-service/training/dataset/*.csv
+
+# ─── IDE ──────────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.eclipse/
+*.project
+*.classpath
+*.settings/
+
+# ─── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+
+# ─── Docker ───────────────────────────────────────────────
+.docker/
+
+# ─── Environment / Secrets ────────────────────────────────
+.env
+!.env.example
+
+# ─── Coverage reports ─────────────────────────────────────
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+

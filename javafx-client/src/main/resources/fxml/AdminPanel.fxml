@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.aipoj.client.controller.AdminPanelController"
+      spacing="0"
+      style="-fx-background-color: #1E1E2E;">
+
+    <!-- Top bar -->
+    <HBox style="-fx-background-color: #181825; -fx-padding: 12 20;" alignment="CENTER_LEFT" spacing="16">
+        <Label text="🛠 Admin Panel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #CDD6F4;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="logoutButton" text="Logout" styleClass="secondary-button"/>
+    </HBox>
+
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+
+        <!-- LEFT: Create Problem -->
+        <ScrollPane prefWidth="480" fitToWidth="true"
+                    style="-fx-background-color: #181825; -fx-border-color: #313244; -fx-border-width: 0 1 0 0;">
+            <VBox spacing="14" style="-fx-padding: 24;">
+                <Label text="Create New Problem"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #89B4FA;"/>
+
+                <VBox spacing="6">
+                    <Label text="Title" style="-fx-text-fill: #CDD6F4;"/>
+                    <TextField fx:id="titleField" promptText="Problem title" styleClass="input-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Description (Markdown supported)" style="-fx-text-fill: #CDD6F4;"/>
+                    <TextArea fx:id="descriptionArea" promptText="Full problem description…"
+                              prefRowCount="8" wrapText="true" styleClass="code-area"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Difficulty" style="-fx-text-fill: #CDD6F4;"/>
+                        <ComboBox fx:id="difficultyCombo" maxWidth="Infinity" styleClass="combo-field"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Time Limit (ms)" style="-fx-text-fill: #CDD6F4;"/>
+                        <TextField fx:id="timeLimitField" promptText="2000" styleClass="input-field"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Memory (MB)" style="-fx-text-fill: #CDD6F4;"/>
+                        <TextField fx:id="memoryLimitField" promptText="256" styleClass="input-field"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Tags (comma-separated)" style="-fx-text-fill: #CDD6F4;"/>
+                    <TextField fx:id="tagsField" promptText="array, sorting, dp" styleClass="input-field"/>
+                </VBox>
+
+                <Label fx:id="statusLabel" wrapText="true"/>
+                <Button fx:id="createProblemBtn" text="Create Problem" styleClass="primary-button" maxWidth="Infinity"/>
+            </VBox>
+        </ScrollPane>
+
+        <!-- RIGHT: Add Test Cases -->
+        <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true"
+                    style="-fx-background-color: #1E1E2E;">
+            <VBox spacing="14" style="-fx-padding: 24;">
+                <Label text="Add Test Cases"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #89B4FA;"/>
+
+                <VBox spacing="6">
+                    <Label text="Problem ID" style="-fx-text-fill: #CDD6F4;"/>
+                    <TextField fx:id="problemIdField" promptText="Enter problem ID" styleClass="input-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Input" style="-fx-text-fill: #CDD6F4;"/>
+                    <TextArea fx:id="testInputArea" promptText="Test case input…"
+                              prefRowCount="6" styleClass="code-area"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Expected Output" style="-fx-text-fill: #CDD6F4;"/>
+                    <TextArea fx:id="testOutputArea" promptText="Expected output…"
+                              prefRowCount="4" styleClass="code-area"/>
+                </VBox>
+
+                <CheckBox fx:id="isSampleCheck" text="Visible sample test case"
+                          style="-fx-text-fill: #CDD6F4;"/>
+
+                <Label fx:id="testCaseStatusLabel" wrapText="true"/>
+                <Button fx:id="addTestCaseBtn" text="Add Test Case" styleClass="primary-button" maxWidth="Infinity"/>
+            </VBox>
+        </ScrollPane>
+    </HBox>
+</VBox>
+

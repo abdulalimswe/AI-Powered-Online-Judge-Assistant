@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: aipoj-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/aipoj_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Flyway manages schema; JPA only validates
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+# JWT configuration
+jwt:
+  secret: ${JWT_SECRET:default_dev_secret_please_change_in_production}
+  expiration-ms: 86400000   # 24 hours
+
+# ML Service
+ml:
+  service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
+    timeout-seconds: 30
+    plagiarism-threshold: 0.85
+
+# Code Execution
+execution:
+  sandbox:
+    memory-limit-mb: 256
+    cpu-quota: 100000       # 100% of 1 core (Docker cpu-quota)
+    network-mode: none
+    image-java: eclipse-temurin:21-jdk-alpine
+    image-python: python:3.11-alpine
+    image-cpp: gcc:13-alpine
+
+# Async
+spring.task.execution:
+  pool:
+    core-size: 5
+    max-size: 20
+    queue-capacity: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.aipoj: DEBUG
+    org.springframework.security: INFO
+

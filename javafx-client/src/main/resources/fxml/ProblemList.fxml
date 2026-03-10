@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.aipoj.client.controller.ProblemListController"
+      spacing="12"
+      style="-fx-background-color: #1E1E2E;">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Problems" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #CDD6F4;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Search problems…" prefWidth="200"
+                   styleClass="input-field"/>
+        <ComboBox fx:id="difficultyFilter" prefWidth="120" styleClass="combo-field"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="problemTable" VBox.vgrow="ALWAYS" styleClass="dark-table">
+        <columns>
+            <TableColumn fx:id="colTitle"          text="Title"           prefWidth="400"/>
+            <TableColumn fx:id="colDifficulty"     text="Difficulty"      prefWidth="100"/>
+            <TableColumn fx:id="colAcceptanceRate" text="Acceptance Rate" prefWidth="130"/>
+            <TableColumn fx:id="colTags"           text="Tags"            prefWidth="250"/>
+        </columns>
+        <placeholder><Label text="No problems found" style="-fx-text-fill: #888;"/></placeholder>
+    </TableView>
+
+    <!-- Pagination -->
+    <HBox alignment="CENTER" spacing="16">
+        <Button fx:id="prevBtn" text="← Previous" styleClass="secondary-button"/>
+        <Label  fx:id="pageLabel" text="Page 1 / 1" style="-fx-text-fill: #BAC2DE;"/>
+        <Button fx:id="nextBtn" text="Next →"     styleClass="secondary-button"/>
+    </HBox>
+</VBox>
+

@@ -1,0 +1,158 @@
+/* ═══════════════════════════════════════════════════════
+   AI-POJ Dark Theme  —  Catppuccin Mocha inspired palette
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Root / Base ─────────────────────────────────────── */
+.root {
+    -fx-base:             #1E1E2E;
+    -fx-background:       #1E1E2E;
+    -fx-control-inner-background: #313244;
+    -fx-text-fill:        #CDD6F4;
+    -fx-font-family:      "Segoe UI", "SF Pro Text", "Helvetica Neue", sans-serif;
+    -fx-font-size:        13px;
+}
+
+/* ─── Labels ──────────────────────────────────────────── */
+.label {
+    -fx-text-fill: #CDD6F4;
+}
+.error-label {
+    -fx-text-fill: #F38BA8;
+    -fx-font-size: 12px;
+}
+
+/* ─── Input fields ───────────────────────────────────── */
+.input-field,
+.text-field,
+.password-field {
+    -fx-background-color: #313244;
+    -fx-text-fill:        #CDD6F4;
+    -fx-prompt-text-fill: #6C7086;
+    -fx-border-color:     #45475A;
+    -fx-border-radius:    6px;
+    -fx-background-radius:6px;
+    -fx-padding:          8px 12px;
+}
+.input-field:focused,
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #89B4FA;
+}
+
+/* ─── Buttons ────────────────────────────────────────── */
+.primary-button,
+.button.primary-button {
+    -fx-background-color: #89B4FA;
+    -fx-text-fill:        #1E1E2E;
+    -fx-font-weight:      bold;
+    -fx-background-radius:6px;
+    -fx-padding:          10px 20px;
+    -fx-cursor:           hand;
+}
+.primary-button:hover {
+    -fx-background-color: #74C7EC;
+}
+.secondary-button,
+.button.secondary-button {
+    -fx-background-color: #45475A;
+    -fx-text-fill:        #CDD6F4;
+    -fx-background-radius:6px;
+    -fx-padding:          8px 16px;
+    -fx-cursor:           hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #585B70;
+}
+
+/* ─── ComboBox ───────────────────────────────────────── */
+.combo-field,
+.combo-box {
+    -fx-background-color: #313244;
+    -fx-text-fill:        #CDD6F4;
+    -fx-border-color:     #45475A;
+    -fx-border-radius:    6px;
+    -fx-background-radius:6px;
+}
+.combo-box .list-cell {
+    -fx-background-color: #313244;
+    -fx-text-fill:        #CDD6F4;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: #313244;
+}
+
+/* ─── TextArea ───────────────────────────────────────── */
+.text-area,
+.read-only-area,
+.code-area {
+    -fx-control-inner-background: #181825;
+    -fx-text-fill:        #CDD6F4;
+    -fx-prompt-text-fill: #6C7086;
+    -fx-border-color:     #45475A;
+    -fx-border-radius:    6px;
+    -fx-background-radius:6px;
+}
+.code-area {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    -fx-font-size:   13px;
+}
+
+/* ─── TableView ──────────────────────────────────────── */
+.dark-table,
+.table-view {
+    -fx-background-color: #181825;
+    -fx-text-fill:        #CDD6F4;
+    -fx-border-color:     #313244;
+}
+.table-view .column-header {
+    -fx-background-color: #313244;
+    -fx-text-fill:        #89B4FA;
+    -fx-font-weight:      bold;
+}
+.table-row-cell {
+    -fx-background-color: #1E1E2E;
+    -fx-text-fill:        #CDD6F4;
+}
+.table-row-cell:odd {
+    -fx-background-color: #181825;
+}
+.table-row-cell:selected {
+    -fx-background-color: #313244;
+}
+.table-row-cell .table-cell {
+    -fx-text-fill: #CDD6F4;
+    -fx-border-color: transparent;
+}
+
+/* ─── Difficulty colour codes (used in TableCell) ─────── */
+.easy   { -fx-text-fill: #A6E3A1; }   /* green  */
+.medium { -fx-text-fill: #F9E2AF; }   /* yellow */
+.hard   { -fx-text-fill: #F38BA8; }   /* red    */
+
+/* ─── ScrollPane ─────────────────────────────────────── */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ─── Separator ──────────────────────────────────────── */
+.separator .line {
+    -fx-border-color: #45475A;
+}
+
+/* ─── Hyperlink ──────────────────────────────────────── */
+.hyperlink {
+    -fx-text-fill:  #89B4FA;
+    -fx-underline:  false;
+}
+.hyperlink:hover {
+    -fx-text-fill: #74C7EC;
+}
+
+/* ─── ProgressIndicator ──────────────────────────────── */
+.progress-indicator {
+    -fx-progress-color: #89B4FA;
+}
+
